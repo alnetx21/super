@@ -1,0 +1,234 @@
+:root {
+    --primary-color: #4CAF50;
+    --primary-hover: #45a049;
+    --bg-color: #f4f4f9;
+    --container-bg: #fff;
+    --text-color: #333;
+    --completed-color: #888;
+    --delete-color: #ff4d4d;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    background-color: var(--container-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+}
+
+#shopping-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.input-with-action {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+#start-scanner {
+    width: 50px;
+    font-size: 1.2rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#scanner-container {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#reader {
+    width: 100% !important;
+    border: 2px solid var(--primary-color) !important;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#stop-scanner {
+    background-color: var(--delete-color);
+}
+
+.scanner-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-success {
+    background-color: var(--primary-color);
+    flex: 1;
+}
+
+#photo-preview-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+    border: 2px solid var(--primary-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#photo-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#remove-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(255, 0, 0, 0.7);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 4px;
+}
+
+.item-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    margin-right: 12px;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+.item-main-info {
+    display: flex;
+    align-items: center;
+}
+
+#item-input {
+    flex: 1;
+    box-sizing: border-box;
+}
+
+#quantity-input {
+    flex: 1;
+    min-width: 0;
+}
+
+#price-input {
+    flex: 2;
+    min-width: 0;
+}
+
+#item-input, #quantity-input, #price-input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    outline: none;
+    font-size: 1rem;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+}
+   
+
+.item-details {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 2px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    transition: background 0.2s;
+    height: 100%;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: #666;
+    width: 100%;
+    margin-top: 1rem;
+    height: auto;
+}
+
+.btn-secondary:hover {
+    background-color: #555;
+}
+
+#shopping-list {
+    list-style: none;
+    padding: 0;
+}
+
+.shopping-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    animation: fadeIn 0.3s ease;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+.shopping-item.completed .item-info span {
+    text-decoration: line-through;
+    color: var(--completed-color);
+}
+
+.shopping-item.completed .item-details {
+    color: var(--completed-color);
+}
+
+.delete-btn {
+    background-color: var(--delete-color);
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    height: auto;
+    margin-left: 10px;
+}
+
+.delete-btn:hover {
+    background-color: #cc0000;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras Supermercado</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Lista de Compras</h1>
+        
+        <div id="scanner-container" style="display: none;">
+            <div id="reader"></div>
+            <div class="scanner-controls">
+                <button type="button" id="capture-photo" class="btn-success">Tomar Foto</button>
+                <button type="button" id="stop-scanner" class="btn-secondary">Cancelar</button>
+            </div>
+            <canvas id="photo-canvas" style="display: none;"></canvas>
+        </div>
+
+        <form id="shopping-form">
+            <div id="photo-preview-container" style="display: none;">
+                <img id="photo-preview" src="" alt="Vista previa">
+                <button type="button" id="remove-photo">×</button>
+            </div>
+            <div class="input-with-action">
+                <input type="text" id="item-input" placeholder="Producto (ej: Leche)" required>
+                <button type="button" id="start-scanner" title="Escanear Código">📷</button>
+            </div>
+            <div class="input-group">
+                <input type="number" id="quantity-input" placeholder="Cant." min="1" value="1" step="any" required>
+                <input type="number" id="price-input" placeholder="Precio ($)" min="0" step="0.01" required>
+            </div>
+            <button type="submit">Agregar a la lista</button>
+        </form>
+
+        <ul id="shopping-list">
+            <!-- Los elementos se agregarán aquí dinámicamente -->
+        </ul>
+
+        <div class="total-container">
+            <strong>Total: $<span id="total-price">0.00</span></strong>
+        </div>
+
+        <div class="actions">
+            <button id="clear-list" class="btn-secondary">Vaciar Lista</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
